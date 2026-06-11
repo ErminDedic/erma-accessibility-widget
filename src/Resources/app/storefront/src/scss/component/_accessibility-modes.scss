@@ -1,0 +1,143 @@
+// Typography
+html.erma-a11y-text-110 {
+    font-size: 110%;
+}
+
+html.erma-a11y-text-120 {
+    font-size: 120%;
+}
+
+html.erma-a11y-text-130 {
+    font-size: 130%;
+}
+
+html.erma-a11y-lh-150 body {
+    line-height: 1.5 !important;
+}
+
+html.erma-a11y-lh-175 body {
+    line-height: 1.75 !important;
+}
+
+html.erma-a11y-lh-200 body {
+    line-height: 2 !important;
+}
+
+html.erma-a11y-ls-slight body {
+    letter-spacing: 0.06em !important;
+}
+
+html.erma-a11y-ls-medium body {
+    letter-spacing: 0.12em !important;
+}
+
+html.erma-a11y-ls-large body {
+    letter-spacing: 0.2em !important;
+}
+
+html.erma-a11y-dyslexia-font body,
+html.erma-a11y-dyslexia-font body *:not(.erma-a11y-widget):not(.erma-a11y-widget *) {
+    font-family: 'Atkinson Hyperlegible', Verdana, Tahoma, Arial, sans-serif !important;
+}
+
+// Contrast & colors
+html.erma-a11y-contrast-dark body,
+html.erma-a11y-contrast-dark body *:not(.erma-a11y-widget):not(.erma-a11y-widget *):not(img):not(svg):not(video):not(canvas) {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+    box-shadow: none !important;
+}
+
+html.erma-a11y-contrast-dark body a:not(.erma-a11y-widget a) {
+    color: #ffff00 !important;
+}
+
+html.erma-a11y-contrast-light body,
+html.erma-a11y-contrast-light body *:not(.erma-a11y-widget):not(.erma-a11y-widget *):not(img):not(svg):not(video):not(canvas) {
+    background-color: #fff !important;
+    color: #000 !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+}
+
+html.erma-a11y-contrast-light body a:not(.erma-a11y-widget a) {
+    color: #0000ee !important;
+    text-decoration: underline !important;
+}
+
+html.erma-a11y-dark-mode body {
+    background-color: #1a1a2e !important;
+    color: #e8e8e8 !important;
+}
+
+html.erma-a11y-dark-mode body .header-main,
+html.erma-a11y-dark-mode body .footer-main,
+html.erma-a11y-dark-mode body .cms-section,
+html.erma-a11y-dark-mode body .card,
+html.erma-a11y-dark-mode body .offcanvas,
+html.erma-a11y-dark-mode body .modal-content {
+    background-color: #16213e !important;
+    color: #e8e8e8 !important;
+}
+
+html.erma-a11y-dark-mode body a:not(.erma-a11y-widget a) {
+    color: #7eb8ff !important;
+}
+
+html.erma-a11y-grayscale {
+    filter: grayscale(100%);
+}
+
+html.erma-a11y-warm-mode {
+    filter: sepia(15%) saturate(85%);
+}
+
+// Reading assistance
+html.erma-a11y-highlight-links body a:not(.erma-a11y-widget a):not(.btn) {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    outline: 2px solid #f59e0b !important;
+    outline-offset: 2px;
+    background-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+html.erma-a11y-highlight-headings body h1,
+html.erma-a11y-highlight-headings body h2,
+html.erma-a11y-highlight-headings body h3,
+html.erma-a11y-highlight-headings body h4,
+html.erma-a11y-highlight-headings body h5,
+html.erma-a11y-highlight-headings body h6 {
+    outline: 2px dashed #1a56db !important;
+    outline-offset: 4px;
+    background-color: rgba(26, 86, 219, 0.08) !important;
+    padding: 0.25rem 0.5rem;
+}
+
+// Navigation
+html.erma-a11y-highlight-focus body *:focus {
+    outline: 4px solid #ff6600 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.35) !important;
+}
+
+html.erma-a11y-big-cursor,
+html.erma-a11y-big-cursor * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23000' stroke='%23fff' stroke-width='1.5' d='M4 4 L4 26 L10 20 L14 28 L18 26 L14 18 L22 18 Z'/%3E%3C/svg%3E") 4 4, auto !important;
+}
+
+html.erma-a11y-reduce-motion,
+html.erma-a11y-reduce-motion *,
+html.erma-a11y-reduce-motion *::before,
+html.erma-a11y-reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+// Prevent filter stacking issues on widget
+html.erma-a11y-grayscale .erma-a11y-widget,
+html.erma-a11y-warm-mode .erma-a11y-widget {
+    filter: none;
+}

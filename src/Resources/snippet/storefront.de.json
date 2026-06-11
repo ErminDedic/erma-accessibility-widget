@@ -1,0 +1,44 @@
+{
+    "ermaAccessibility": {
+        "widget": {
+            "label": "Barrierefreiheitsoptionen",
+            "title": "Barrierefreiheit",
+            "open": "Barrierefreiheitsoptionen öffnen",
+            "close": "Barrierefreiheitsoptionen schließen",
+            "disclaimer": "Diese Werkzeuge sind eine zusätzliche Hilfe. Die Website sollte auch ohne dieses Widget barrierefrei sein."
+        },
+        "section": {
+            "typography": "Typografie",
+            "contrast": "Kontrast & Farben",
+            "reading": "Lesehilfen",
+            "navigation": "Navigation"
+        },
+        "feature": {
+            "textSize": "Textgröße",
+            "lineHeight": "Zeilenabstand",
+            "letterSpacing": "Buchstabenabstand",
+            "dyslexiaFont": "Legasthenie-freundliche Schrift",
+            "highContrast": "Hoher Kontrast",
+            "darkMode": "Dunkelmodus",
+            "grayscale": "Graustufen",
+            "warmMode": "Warmmodus (weniger Blaulicht)",
+            "readingGuide": "Leseführung",
+            "readingMask": "Lesemaske",
+            "highlightLinks": "Links hervorheben",
+            "highlightHeadings": "Überschriften hervorheben",
+            "highlightFocus": "Tastaturfokus hervorheben",
+            "bigCursor": "Größerer Cursor",
+            "disableAnimations": "Animationen deaktivieren",
+            "reset": "Alle Einstellungen zurücksetzen"
+        },
+        "level": {
+            "slight": "Leicht",
+            "medium": "Mittel",
+            "large": "Stark"
+        },
+        "contrast": {
+            "dark": "Dunkler Hintergrund",
+            "light": "Heller Hintergrund"
+        }
+    }
+}

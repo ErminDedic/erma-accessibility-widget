@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_head %}
+    {{ parent() }}
+
+    {% if config('ErmaAccessibilityWidget.config.enabled') %}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+    {% endif %}
+{% endblock %}
+
+{% block base_scroll_up %}
+    {{ parent() }}
+
+    {% if config('ErmaAccessibilityWidget.config.enabled') %}
+        {% sw_include '@ErmaAccessibilityWidget/storefront/layout/accessibility-widget.html.twig' %}
+    {% endif %}
+{% endblock %}

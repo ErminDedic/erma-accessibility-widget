@@ -1,0 +1,44 @@
+{
+    "ermaAccessibility": {
+        "widget": {
+            "label": "Accessibility options",
+            "title": "Accessibility",
+            "open": "Open accessibility options",
+            "close": "Close accessibility options",
+            "disclaimer": "These tools are an additional aid. The site should already be accessible without this widget."
+        },
+        "section": {
+            "typography": "Typography",
+            "contrast": "Contrast & colors",
+            "reading": "Reading assistance",
+            "navigation": "Navigation"
+        },
+        "feature": {
+            "textSize": "Text size",
+            "lineHeight": "Line height",
+            "letterSpacing": "Letter spacing",
+            "dyslexiaFont": "Dyslexia-friendly font",
+            "highContrast": "High contrast",
+            "darkMode": "Dark mode",
+            "grayscale": "Grayscale",
+            "warmMode": "Warm mode (reduce blue light)",
+            "readingGuide": "Reading guide",
+            "readingMask": "Reading mask",
+            "highlightLinks": "Highlight links",
+            "highlightHeadings": "Highlight headings",
+            "highlightFocus": "Highlight keyboard focus",
+            "bigCursor": "Bigger cursor",
+            "disableAnimations": "Disable animations",
+            "reset": "Reset all settings"
+        },
+        "level": {
+            "slight": "Slight",
+            "medium": "Medium",
+            "large": "Large"
+        },
+        "contrast": {
+            "dark": "Dark background",
+            "light": "Light background"
+        }
+    }
+}

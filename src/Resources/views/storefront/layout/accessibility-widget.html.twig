@@ -1,0 +1,232 @@
+{# @sw-package framework #}
+
+{% set widgetPosition = config('ErmaAccessibilityWidget.config.position')|default('right') %}
+{% set widgetOptions = {
+    storageKey: 'erma-a11y-settings',
+    position: widgetPosition
+} %}
+
+{% block layout_accessibility_widget %}
+    <div
+        class="erma-a11y-widget erma-a11y-widget--{{ widgetPosition }}"
+        data-accessibility-widget="true"
+        data-accessibility-widget-options="{{ widgetOptions|json_encode }}"
+        role="region"
+        aria-label="{{ 'ermaAccessibility.widget.label'|trans|striptags }}"
+    >
+        {% block layout_accessibility_widget_toggle %}
+            <button
+                type="button"
+                class="erma-a11y-widget__toggle js-erma-a11y-toggle"
+                aria-expanded="false"
+                aria-controls="erma-a11y-panel"
+                aria-label="{{ 'ermaAccessibility.widget.open'|trans|striptags }}"
+                data-label-open="{{ 'ermaAccessibility.widget.open'|trans|striptags }}"
+                data-label-close="{{ 'ermaAccessibility.widget.close'|trans|striptags }}"
+            >
+                <span class="erma-a11y-widget__toggle-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </span>
+            </button>
+        {% endblock %}
+
+        {% block layout_accessibility_widget_panel %}
+            <div
+                id="erma-a11y-panel"
+                class="erma-a11y-widget__panel js-erma-a11y-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="erma-a11y-panel-title"
+                hidden
+            >
+                {% block layout_accessibility_widget_header %}
+                    <header class="erma-a11y-widget__header">
+                        <h2 id="erma-a11y-panel-title" class="erma-a11y-widget__title">
+                            {{ 'ermaAccessibility.widget.title'|trans|sw_sanitize }}
+                        </h2>
+                        <button
+                            type="button"
+                            class="erma-a11y-widget__close js-erma-a11y-close"
+                            aria-label="{{ 'ermaAccessibility.widget.close'|trans|striptags }}"
+                        >
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </header>
+                {% endblock %}
+
+                {% block layout_accessibility_widget_disclaimer %}
+                    <p class="erma-a11y-widget__disclaimer">
+                        {{ 'ermaAccessibility.widget.disclaimer'|trans|sw_sanitize }}
+                    </p>
+                {% endblock %}
+
+                <div class="erma-a11y-widget__content js-erma-a11y-content">
+                    {% block layout_accessibility_widget_typography %}
+                        <section class="erma-a11y-widget__section" aria-labelledby="erma-a11y-typography">
+                            <h3 id="erma-a11y-typography" class="erma-a11y-widget__section-title">
+                                {{ 'ermaAccessibility.section.typography'|trans|sw_sanitize }}
+                            </h3>
+
+                            <fieldset class="erma-a11y-widget__fieldset">
+                                <legend>{{ 'ermaAccessibility.feature.textSize'|trans|sw_sanitize }}</legend>
+                                <div class="erma-a11y-widget__button-group" data-feature="textSize">
+                                    <button type="button" class="erma-a11y-widget__option" data-value="110">+10%</button>
+                                    <button type="button" class="erma-a11y-widget__option" data-value="120">+20%</button>
+                                    <button type="button" class="erma-a11y-widget__option" data-value="130">+30%</button>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="erma-a11y-widget__fieldset">
+                                <legend>{{ 'ermaAccessibility.feature.lineHeight'|trans|sw_sanitize }}</legend>
+                                <div class="erma-a11y-widget__button-group" data-feature="lineHeight">
+                                    <button type="button" class="erma-a11y-widget__option" data-value="1.5">1.5×</button>
+                                    <button type="button" class="erma-a11y-widget__option" data-value="1.75">1.75×</button>
+                                    <button type="button" class="erma-a11y-widget__option" data-value="2">2×</button>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="erma-a11y-widget__fieldset">
+                                <legend>{{ 'ermaAccessibility.feature.letterSpacing'|trans|sw_sanitize }}</legend>
+                                <div class="erma-a11y-widget__button-group" data-feature="letterSpacing">
+                                    <button type="button" class="erma-a11y-widget__option" data-value="slight">{{ 'ermaAccessibility.level.slight'|trans|sw_sanitize }}</button>
+                                    <button type="button" class="erma-a11y-widget__option" data-value="medium">{{ 'ermaAccessibility.level.medium'|trans|sw_sanitize }}</button>
+                                    <button type="button" class="erma-a11y-widget__option" data-value="large">{{ 'ermaAccessibility.level.large'|trans|sw_sanitize }}</button>
+                                </div>
+                            </fieldset>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="dyslexiaFont">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.dyslexiaFont'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+                        </section>
+                    {% endblock %}
+
+                    {% block layout_accessibility_widget_contrast %}
+                        <section class="erma-a11y-widget__section" aria-labelledby="erma-a11y-contrast">
+                            <h3 id="erma-a11y-contrast" class="erma-a11y-widget__section-title">
+                                {{ 'ermaAccessibility.section.contrast'|trans|sw_sanitize }}
+                            </h3>
+
+                            <fieldset class="erma-a11y-widget__fieldset">
+                                <legend>{{ 'ermaAccessibility.feature.highContrast'|trans|sw_sanitize }}</legend>
+                                <div class="erma-a11y-widget__button-group" data-feature="highContrast">
+                                    <button type="button" class="erma-a11y-widget__option" data-value="dark">{{ 'ermaAccessibility.contrast.dark'|trans|sw_sanitize }}</button>
+                                    <button type="button" class="erma-a11y-widget__option" data-value="light">{{ 'ermaAccessibility.contrast.light'|trans|sw_sanitize }}</button>
+                                </div>
+                            </fieldset>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="darkMode">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.darkMode'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="grayscale">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.grayscale'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="warmMode">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.warmMode'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+                        </section>
+                    {% endblock %}
+
+                    {% block layout_accessibility_widget_reading %}
+                        <section class="erma-a11y-widget__section" aria-labelledby="erma-a11y-reading">
+                            <h3 id="erma-a11y-reading" class="erma-a11y-widget__section-title">
+                                {{ 'ermaAccessibility.section.reading'|trans|sw_sanitize }}
+                            </h3>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="readingGuide">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.readingGuide'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="readingMask">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.readingMask'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="highlightLinks">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.highlightLinks'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="highlightHeadings">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.highlightHeadings'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+                        </section>
+                    {% endblock %}
+
+                    {% block layout_accessibility_widget_navigation %}
+                        <section class="erma-a11y-widget__section" aria-labelledby="erma-a11y-navigation">
+                            <h3 id="erma-a11y-navigation" class="erma-a11y-widget__section-title">
+                                {{ 'ermaAccessibility.section.navigation'|trans|sw_sanitize }}
+                            </h3>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="highlightFocus">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.highlightFocus'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="bigCursor">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.bigCursor'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+
+                            <div class="erma-a11y-widget__toggle-row">
+                                <label class="erma-a11y-widget__switch">
+                                    <input type="checkbox" class="erma-a11y-widget__checkbox" data-feature="disableAnimations">
+                                    <span class="erma-a11y-widget__switch-slider"></span>
+                                    <span class="erma-a11y-widget__switch-label">{{ 'ermaAccessibility.feature.disableAnimations'|trans|sw_sanitize }}</span>
+                                </label>
+                            </div>
+                        </section>
+                    {% endblock %}
+                </div>
+
+                {% block layout_accessibility_widget_footer %}
+                    <footer class="erma-a11y-widget__footer">
+                        <button type="button" class="erma-a11y-widget__reset js-erma-a11y-reset">
+                            {{ 'ermaAccessibility.feature.reset'|trans|sw_sanitize }}
+                        </button>
+                    </footer>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{
+    "name": "erma-accessibility-widget/erma-accessibility-widget",
+    "description": "Focused accessibility widget for Shopware storefront",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "ErmaAccessibilityWidget\\ErmaAccessibilityWidget",
+        "label": {
+            "de-DE": "Erma Barrierefreiheits-Widget",
+            "en-GB": "Erma Accessibility Widget"
+        },
+        "description": {
+            "de-DE": "Fokussiertes Barrierefreiheits-Widget für den Shopware-Storefront",
+            "en-GB": "Focused accessibility widget for the Shopware storefront"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "ErmaAccessibilityWidget\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErmaAccessibilityWidget\\Tests\\": "tests/"
+        }
+    }
+}
